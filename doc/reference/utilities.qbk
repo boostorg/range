@@ -326,10 +326,14 @@ auto combine(Ranges&&... rngs) ->
 ``
 
 * [*Precondition:] For each type `r` in `Ranges`, `r` is a model of
-__single_pass_range__ or better.
+__single_pass_range__ or better. All input ranges must have the same length.
 * [*Return Type:] `combined_range<tuple<typename range_iterator<Ranges>::type...> >`
 * [*Returned Range Category:] The minimum of the range category of every range
 `r` in `Ranges`.
+
+The `zip_iterator` advances all input iterators together and compares the
+entire tuple of iterators for equality. Iteration therefore does not stop
+when only the shortest range reaches its end.
 
 [h4 Example]
 
