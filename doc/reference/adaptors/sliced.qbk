@@ -11,10 +11,13 @@
     [[Function] [`boost::adaptors::slice(rng, n, m)`]]
 ]
 
-* [*Precondition:] `0 <= n && n <= m && m < distance(rng)`
-* [*Returns:] `make_range(rng, n, m)`
+* [*Precondition:] `0 <= n && n <= m && m <= distance(rng)`
+* [*Returns:] A range over the elements of `rng` at zero-based positions
+  `[n, m)`. If `m == distance(rng)`, the slice ends at `end(rng)`.
+  If `n == m`, the slice is empty.
 * [*Range Category:] __random_access_range__
-* [*Range Return Type:] `boost::sliced_range<decltype(rng)>`
+* [*Range Return Type:] `boost::sliced_range<decltype(rng)>`, except that
+  the function `slice` returns a `boost::iterator_range` for a const range.
 * [*Returned Range Category:] __random_access_range__
 
 [section:sliced_example sliced example]
