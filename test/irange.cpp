@@ -11,6 +11,7 @@
 #include <boost/range/irange.hpp>
 #include <boost/range/algorithm_ext.hpp>
 #include <boost/range/begin.hpp>
+#include <boost/range/concepts.hpp>
 #include <boost/range/end.hpp>
 #include <boost/test/test_tools.hpp>
 #include <boost/test/unit_test.hpp>
@@ -135,6 +136,8 @@ namespace boost
     // number of implementation branches.
     void irange_unit_test()
     {
+        BOOST_RANGE_CONCEPT_ASSERT((RandomAccessRangeConcept<strided_integer_range<int> >));
+
         // Test the single-step version of irange(last)
         test_irange(0);
         test_irange(1);

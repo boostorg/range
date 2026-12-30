@@ -130,6 +130,11 @@ namespace boost
             typedef typename base_t::reference reference;
             typedef std::random_access_iterator_tag iterator_category;
 
+            integer_iterator_with_step()
+                : m_first(), m_step(), m_step_size()
+            {
+            }
+
             integer_iterator_with_step(value_type first, difference_type step, value_type step_size)
                 : m_first(first)
                 , m_step(step)
